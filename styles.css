@@ -1,0 +1,432 @@
+/* ============================================================
+   AFIFA YASEEN — DIGITAL FORENSICS & SECURITY PORTFOLIO
+   Design concept: an evidence case file. Manila-paper surface,
+   typewriter case-header type, stamped verification marks,
+   redaction bars, chain-of-custody timeline.
+   ============================================================ */
+
+:root {
+  --paper: #f0ece0;
+  --paper-dark: #e6dfcd;
+  --ink: #1b1b18;
+  --ink-soft: #4a4640;
+  --line: #c9c0a8;
+  --stamp-red: #a63a2e;
+  --verified-green: #2f5d4f;
+  --tag-yellow: #d9a441;
+  --white: #fbf9f3;
+
+  --font-stamp: 'Courier New', 'Courier Prime', ui-monospace, SFMono-Regular, monospace;
+  --font-body: 'Helvetica Neue', Arial, -apple-system, BlinkMacSystemFont, sans-serif;
+
+  --radius: 2px;
+}
+
+* { box-sizing: border-box; }
+
+@media (prefers-reduced-motion: reduce) {
+  * { animation-duration: 0.01ms !important; animation-iteration-count: 1 !important; transition-duration: 0.01ms !important; }
+}
+
+html { scroll-behavior: smooth; }
+
+body {
+  margin: 0;
+  background: var(--paper);
+  background-image:
+    linear-gradient(var(--paper-dark) 1px, transparent 1px);
+  background-size: 100% 32px;
+  color: var(--ink);
+  font-family: var(--font-body);
+  font-size: 17px;
+  line-height: 1.6;
+}
+
+a { color: inherit; }
+
+.wrap {
+  max-width: 1040px;
+  margin: 0 auto;
+  padding: 0 28px;
+}
+
+/* ---------- Case-tab navigation ---------- */
+header.case-header {
+  border-bottom: 3px solid var(--ink);
+  background: var(--white);
+  position: sticky;
+  top: 0;
+  z-index: 50;
+}
+
+.case-header .wrap {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding-top: 14px;
+  padding-bottom: 14px;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+
+.case-id {
+  font-family: var(--font-stamp);
+  font-size: 14px;
+  letter-spacing: 0.06em;
+  color: var(--ink-soft);
+}
+
+.case-id strong {
+  color: var(--ink);
+  font-size: 19px;
+  letter-spacing: 0.02em;
+  display: block;
+}
+
+nav.tabs {
+  display: flex;
+  gap: 2px;
+}
+
+nav.tabs a {
+  font-family: var(--font-stamp);
+  font-size: 13px;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  text-decoration: none;
+  padding: 9px 14px;
+  border: 1px solid var(--line);
+  border-bottom: none;
+  border-radius: var(--radius) var(--radius) 0 0;
+  background: var(--paper-dark);
+  color: var(--ink-soft);
+  transition: background 0.15s ease, color 0.15s ease;
+}
+
+nav.tabs a:hover { background: var(--tag-yellow); color: var(--ink); }
+
+nav.tabs a.active {
+  background: var(--ink);
+  color: var(--paper);
+  border-color: var(--ink);
+}
+
+/* ---------- Stamp / badge elements ---------- */
+.stamp {
+  display: inline-block;
+  font-family: var(--font-stamp);
+  font-size: 12px;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  border: 2px solid var(--stamp-red);
+  color: var(--stamp-red);
+  padding: 4px 10px;
+  border-radius: var(--radius);
+  transform: rotate(-2deg);
+  background: rgba(166, 58, 46, 0.04);
+}
+
+.stamp.green { border-color: var(--verified-green); color: var(--verified-green); transform: rotate(1.5deg); background: rgba(47,93,79,0.05); }
+
+/* ---------- Hero ---------- */
+.hero {
+  padding: 76px 0 60px;
+  border-bottom: 1px dashed var(--line);
+}
+
+.hero .eyebrow {
+  font-family: var(--font-stamp);
+  font-size: 13px;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--stamp-red);
+  margin-bottom: 14px;
+}
+
+.hero h1 {
+  font-family: var(--font-stamp);
+  font-size: clamp(34px, 5vw, 54px);
+  line-height: 1.12;
+  margin: 0 0 18px;
+  letter-spacing: -0.01em;
+}
+
+.hero p.lede {
+  max-width: 620px;
+  color: var(--ink-soft);
+  font-size: 19px;
+}
+
+.hero-grid {
+  display: grid;
+  grid-template-columns: 1.4fr 1fr;
+  gap: 40px;
+  align-items: center;
+}
+
+@media (max-width: 760px) {
+  .hero-grid { grid-template-columns: 1fr; }
+}
+
+.file-photo {
+  border: 1px solid var(--ink);
+  background: var(--white);
+  padding: 10px;
+  box-shadow: 6px 6px 0 var(--line);
+}
+
+.file-photo .frame {
+  aspect-ratio: 4/5;
+  background: var(--paper-dark);
+  border: 1px dashed var(--line);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-family: var(--font-stamp);
+  color: var(--ink-soft);
+  font-size: 13px;
+  text-align: center;
+  padding: 20px;
+  overflow: hidden;
+}
+
+.file-photo .frame img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.file-photo .caption {
+  font-family: var(--font-stamp);
+  font-size: 12px;
+  color: var(--ink-soft);
+  padding-top: 8px;
+  letter-spacing: 0.04em;
+}
+
+.btn-row { margin-top: 28px; display: flex; gap: 14px; flex-wrap: wrap; }
+
+.btn {
+  display: inline-block;
+  font-family: var(--font-stamp);
+  font-size: 13px;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  text-decoration: none;
+  padding: 12px 22px;
+  border-radius: var(--radius);
+  border: 1.5px solid var(--ink);
+}
+
+.btn.primary { background: var(--ink); color: var(--paper); }
+.btn.primary:hover { background: var(--stamp-red); border-color: var(--stamp-red); }
+.btn.ghost { background: transparent; color: var(--ink); }
+.btn.ghost:hover { background: var(--white); }
+
+/* ---------- Sections ---------- */
+section { padding: 56px 0; border-bottom: 1px dashed var(--line); }
+section:last-of-type { border-bottom: none; }
+
+.section-head { margin-bottom: 34px; }
+
+.section-head .tag {
+  font-family: var(--font-stamp);
+  font-size: 12px;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--ink-soft);
+}
+
+.section-head h2 {
+  font-family: var(--font-stamp);
+  font-size: clamp(24px, 3vw, 32px);
+  margin: 6px 0 0;
+}
+
+/* redaction divider */
+.redact {
+  height: 10px;
+  background: var(--ink);
+  width: 64px;
+  margin: 14px 0 0;
+}
+
+/* ---------- Cards ---------- */
+.grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; }
+.grid-2 { display: grid; grid-template-columns: repeat(2, 1fr); gap: 20px; }
+@media (max-width: 760px) { .grid-3, .grid-2 { grid-template-columns: 1fr; } }
+
+.card {
+  background: var(--white);
+  border: 1px solid var(--line);
+  padding: 22px;
+  border-radius: var(--radius);
+  position: relative;
+}
+
+.card .num {
+  font-family: var(--font-stamp);
+  font-size: 12px;
+  color: var(--ink-soft);
+  letter-spacing: 0.08em;
+  margin-bottom: 10px;
+}
+
+.card h3 { margin: 0 0 10px; font-size: 19px; }
+.card p { margin: 0; color: var(--ink-soft); font-size: 15.5px; }
+
+/* ---------- Project files ---------- */
+.project-file {
+  background: var(--white);
+  border: 1px solid var(--ink);
+  margin-bottom: 22px;
+  border-radius: var(--radius);
+  overflow: hidden;
+}
+
+.project-file .file-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 16px;
+  padding: 20px 24px 0;
+  flex-wrap: wrap;
+}
+
+.project-file h3 { font-size: 21px; margin: 0; }
+
+.project-file .file-id {
+  font-family: var(--font-stamp);
+  font-size: 12px;
+  color: var(--ink-soft);
+}
+
+.project-file .desc { padding: 12px 24px 0; color: var(--ink-soft); }
+
+.tag-row { padding: 16px 24px 22px; display: flex; gap: 8px; flex-wrap: wrap; align-items: center; }
+
+.chip {
+  font-family: var(--font-stamp);
+  font-size: 11.5px;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  padding: 5px 10px;
+  background: var(--paper-dark);
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  color: var(--ink-soft);
+}
+
+.file-links { margin-left: auto; display: flex; gap: 10px; }
+.file-links a {
+  font-family: var(--font-stamp);
+  font-size: 12.5px;
+  text-decoration: none;
+  border-bottom: 1px solid var(--ink);
+  padding-bottom: 1px;
+}
+.file-links a:hover { color: var(--stamp-red); border-color: var(--stamp-red); }
+
+/* ---------- Chain of custody timeline (About page) ---------- */
+.timeline { position: relative; padding-left: 28px; }
+.timeline::before {
+  content: '';
+  position: absolute;
+  left: 6px; top: 4px; bottom: 4px;
+  width: 2px;
+  background: var(--line);
+}
+.tl-item { position: relative; padding-bottom: 30px; }
+.tl-item::before {
+  content: '';
+  position: absolute;
+  left: -28px; top: 4px;
+  width: 12px; height: 12px;
+  border-radius: 50%;
+  background: var(--paper);
+  border: 2px solid var(--stamp-red);
+}
+.tl-item .tl-date {
+  font-family: var(--font-stamp);
+  font-size: 12px;
+  color: var(--ink-soft);
+  letter-spacing: 0.06em;
+}
+.tl-item h4 { margin: 4px 0 6px; font-size: 17px; }
+.tl-item p { margin: 0; color: var(--ink-soft); font-size: 15px; }
+
+/* ---------- Skill bars ---------- */
+.skill-row { margin-bottom: 16px; }
+.skill-row .label {
+  display: flex; justify-content: space-between;
+  font-family: var(--font-stamp);
+  font-size: 13px;
+  margin-bottom: 6px;
+}
+.skill-row .bar-bg {
+  height: 8px;
+  background: var(--paper-dark);
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  overflow: hidden;
+}
+.skill-row .bar-fill {
+  height: 100%;
+  background: var(--verified-green);
+}
+
+/* ---------- Contact ---------- */
+.contact-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 40px; }
+@media (max-width: 760px) { .contact-grid { grid-template-columns: 1fr; } }
+
+.field { margin-bottom: 18px; }
+.field label {
+  display: block;
+  font-family: var(--font-stamp);
+  font-size: 12.5px;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  margin-bottom: 6px;
+  color: var(--ink-soft);
+}
+.field input, .field textarea {
+  width: 100%;
+  padding: 11px 12px;
+  border: 1px solid var(--ink);
+  border-radius: var(--radius);
+  background: var(--white);
+  font-family: var(--font-body);
+  font-size: 15px;
+  color: var(--ink);
+}
+.field textarea { resize: vertical; min-height: 120px; }
+.field input:focus, .field textarea:focus, a:focus-visible, .btn:focus-visible {
+  outline: 2px solid var(--stamp-red);
+  outline-offset: 2px;
+}
+
+.contact-list { list-style: none; padding: 0; margin: 0; }
+.contact-list li {
+  display: flex; gap: 14px; align-items: flex-start;
+  padding: 14px 0;
+  border-bottom: 1px dashed var(--line);
+}
+.contact-list .k {
+  font-family: var(--font-stamp);
+  font-size: 12px;
+  color: var(--stamp-red);
+  min-width: 92px;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  padding-top: 2px;
+}
+
+/* ---------- Footer ---------- */
+footer {
+  padding: 30px 0;
+  font-family: var(--font-stamp);
+  font-size: 12.5px;
+  color: var(--ink-soft);
+  text-align: center;
+}
